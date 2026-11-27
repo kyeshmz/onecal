@@ -1,7 +1,7 @@
 # onecal
 
 One subscribable calendar built from many event sources: Luma calendars, The
-Events Calendar sites, any public iCalendar feed, and date-only events kept in
+Events Calendar sites, any public iCalendar feed, and events added by hand in
 config.
 
 It fetches each source, normalises events, merges duplicates that appear in more
@@ -187,11 +187,13 @@ iCal format", Meetup, Proton, Eventbrite event exports, another onecal instance.
 }
 ```
 
-**`static`** — date-only events kept directly in config. Use it for
+**`static`** — events kept directly in config. Use it for
 organisations that publish dates as plain pages with no feed, and for watch
-dates such as "volunteer signup usually opens". Dates are inclusive; `endDate`
-makes a multi-day event. `status: "TENTATIVE"` marks unconfirmed dates. Each
-event needs a `uid` that is unique within the source.
+dates such as "volunteer signup usually opens". Date-only entries are all-day
+events with an optional inclusive `endDate`. For a timed event, set both
+`startTime` and `endTime` in `HH:mm` using the calendar's timezone. Use `rrule`
+for recurrence and `status: "TENTATIVE"` for unconfirmed dates. Each event
+needs a `uid` that is unique within the source.
 
 ```json
 {

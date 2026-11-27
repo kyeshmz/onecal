@@ -71,6 +71,26 @@
       "color": "#7c3aed"
     },
     {
+      "id": "mission-rec",
+      "label": "Mission Recreation Center",
+      "type": "static",
+      "defaultLocation": "2450 Harrison St, San Francisco, CA",
+      "events": [
+        {
+          "uid": "mission-rec-saturday-basketball-2026-11-28",
+          "title": "Indoor Drop-in Basketball at Mission Rec",
+          "date": "2026-11-28",
+          "startTime": "09:00",
+          "endTime": "17:00",
+          "rrule": "FREQ=WEEKLY;COUNT=4",
+          "description": "Free indoor open gym for all ages. Loaner basketballs are unconfirmed; bring your own or ask the front desk at 415-831-6820.",
+          "url": "https://anc.apm.activecommunities.com/sfrecpark/activity/search/detail/44648?onlineSiteId=0",
+          "organizer": "San Francisco Recreation and Parks",
+          "categories": ["sports", "basketball"]
+        }
+      ]
+    },
+    {
       "id": "japantown",
       "label": "Japantown & Japan community (SF)",
       "type": "static",

@@ -1,19 +1,30 @@
+import { addDays, zonedTimeToUtc } from "../time.js";
 import type { RawEvent, StaticSourceConfig } from "../types.js";
-
-const DAY_MS = 86_400_000;
 
 function parseDateOnly(value: string): Date {
   return new Date(`${value}T00:00:00.000Z`);
 }
 
-/**
- * Turn date-only config events into all-day RawEvents. Dates are UTC midnights,
- * matching how the ICS parser represents VALUE=DATE entries.
- */
-export function loadStaticSource(source: StaticSourceConfig): RawEvent[] {
+function parseLocalTime(date: string, time: string, timezone: string): Date {
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
+  return zonedTimeToUtc({ year, month, day, hour, minute, second: 0 }, timezone);
+}
+
+export function loadStaticSource(source: StaticSourceConfig, timezone = "UTC"): RawEvent[] {
   return source.events.map((event) => {
-    const start = parseDateOnly(event.date);
-    const end = new Date(parseDateOnly(event.endDate ?? event.date).getTime() + DAY_MS);
+    const endDate = event.endDate ?? event.date;
+    const timing = event.startTime && event.endTime
+      ? {
+          start: parseLocalTime(event.date, event.startTime, timezone),
+          end: parseLocalTime(endDate, event.endTime, timezone),
+          allDay: false,
+        }
+      : {
+          start: parseDateOnly(event.date),
+          end: addDays(parseDateOnly(endDate), 1),
+          allDay: true,
+        };
     const location = event.location ?? source.defaultLocation;
 
     return {
@@ -22,9 +33,7 @@ export function loadStaticSource(source: StaticSourceConfig): RawEvent[] {
       ...(event.description ? { description: event.description } : {}),
       ...(location ? { location } : {}),
       ...(event.url ? { url: event.url } : {}),
-      start,
-      end,
-      allDay: true,
+      ...timing,
       status: event.status ?? "CONFIRMED",
       ...(event.organizer ? { organizer: event.organizer } : {}),
       categories: event.categories ?? [],

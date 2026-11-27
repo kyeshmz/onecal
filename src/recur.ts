@@ -2,7 +2,7 @@ import { formatUtcTimestamp, partsInTimeZone, zonedTimeToUtc } from "./time.js";
 import type { RawEvent } from "./types.js";
 
 export interface ExpandOptions {
-  /** Window start: occurrences before this are skipped (but still counted by COUNT). */
+  /** Window start: occurrences ending before this are skipped (but still counted by COUNT). */
   from: Date;
   /** Stop expanding past this instant. */
   to: Date;
@@ -73,7 +73,8 @@ export function expandEvent(event: RawEvent, options: ExpandOptions): RawEvent[]
     if (rule.count !== undefined && index > rule.count) break;
     if (rule.until && start.getTime() > rule.until.getTime()) break;
     if (start.getTime() > options.to.getTime()) break;
-    if (start.getTime() < options.from.getTime()) continue;
+    const end = new Date(start.getTime() + duration);
+    if (end.getTime() < options.from.getTime()) continue;
     if (excluded.has(start.getTime())) continue;
 
     occurrences.push({
@@ -81,7 +82,7 @@ export function expandEvent(event: RawEvent, options: ExpandOptions): RawEvent[]
       exdates: [],
       uid: index === 1 ? event.uid : `${event.uid}-r${formatUtcTimestamp(start)}`,
       start,
-      end: new Date(start.getTime() + duration),
+      end,
     });
 
     if (occurrences.length >= limit) break;

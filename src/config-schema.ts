@@ -218,6 +218,18 @@ function validateStaticEvent(input: unknown, where: string): StaticEventConfig {
     throw new ConfigError(`${where}.endDate must not be before date`);
   }
 
+  const startTime = optionalString(input.startTime, `${where}.startTime`);
+  const endTime = optionalString(input.endTime, `${where}.endTime`);
+  if (startTime || endTime) {
+    const timePattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+    if (!startTime || !endTime || !timePattern.test(startTime) || !timePattern.test(endTime)) {
+      throw new ConfigError(`${where}.startTime and endTime must both be in HH:mm form`);
+    }
+    if ((!endDate || endDate === date) && endTime <= startTime) {
+      throw new ConfigError(`${where}.endTime must be after startTime for a single-day event`);
+    }
+  }
+
   const status = optionalString(input.status, `${where}.status`);
   if (status && status !== "CONFIRMED" && status !== "TENTATIVE" && status !== "CANCELLED") {
     throw new ConfigError(`${where}.status must be CONFIRMED, TENTATIVE or CANCELLED`);
@@ -235,6 +247,7 @@ function validateStaticEvent(input: unknown, where: string): StaticEventConfig {
     title: requiredString(input.title, `${where}.title`),
     date,
     ...(endDate ? { endDate } : {}),
+    ...(startTime && endTime ? { startTime, endTime } : {}),
     ...(description ? { description } : {}),
     ...(location ? { location } : {}),
     ...(url ? { url } : {}),

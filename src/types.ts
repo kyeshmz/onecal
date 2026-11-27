@@ -60,7 +60,7 @@ export interface PartifulSourceConfig extends SourceBase {
   url?: string;
 }
 
-/** A date-only event that lives in config because the organiser has no feed. */
+/** An event that lives in config because the organiser has no feed. */
 export interface StaticEventConfig {
   /** Stable id, unique within the source. */
   uid: string;
@@ -69,6 +69,9 @@ export interface StaticEventConfig {
   date: string;
   /** Inclusive end date. Omit for a single-day event. */
   endDate?: string;
+  /** Local times in HH:mm, interpreted in the calendar timezone. Provide both or neither. */
+  startTime?: string;
+  endTime?: string;
   description?: string;
   location?: string;
   url?: string;

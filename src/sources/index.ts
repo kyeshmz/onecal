@@ -26,7 +26,7 @@ export async function loadSourceEvents(
     case "tribe":
       return loadTribeSource(source, options);
     case "static":
-      return loadStaticSource(source);
+      return loadStaticSource(source, options.timezone);
     case "wordpress":
       return loadWordpressSource(source, options);
   }
