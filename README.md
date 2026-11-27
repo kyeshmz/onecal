@@ -20,6 +20,7 @@ Built for tracking Bay Area Japan / tech events across:
 - **Luma — San Francisco** — `lu.ma/sf` (live)
 - **Partiful — San Francisco** — `partiful.com/explore`, SF region (live)
 - **Funcheap — Free SF** — `sf.funcheap.com`, free events only (live)
+- **Shut Up & Write! SF Bay Area** — Meetup group ICS feed (live)
 - **Frontier Tower SF** — Luma calendar (live)
 - **Japantown / Japan community** — manually curated dates (static)
 

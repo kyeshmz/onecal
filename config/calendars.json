@@ -63,6 +63,14 @@
       "color": "#f59e0b"
     },
     {
+      "id": "shut-up-write-sf",
+      "label": "Shut Up & Write! SF Bay Area",
+      "type": "ics",
+      "url": "https://www.meetup.com/shutupandwritesfo/events/ical/",
+      "defaultLocation": "San Francisco Bay Area, CA",
+      "color": "#7c3aed"
+    },
+    {
       "id": "japantown",
       "label": "Japantown & Japan community (SF)",
       "type": "static",
